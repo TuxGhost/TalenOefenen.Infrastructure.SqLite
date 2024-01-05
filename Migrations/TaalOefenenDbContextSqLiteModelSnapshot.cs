@@ -18,23 +18,16 @@ namespace Infrastructure.SqLite.Migrations
 
             modelBuilder.Entity("Infrastructure.NET.Entities.WoordCombinatie", b =>
                 {
-                    b.Property<uint>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Nederlands")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Frans")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Nederlands")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.HasKey("Nederlands");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("Nederlands");
-
-                    b.ToTable("WoordCombinatie");
+                    b.ToTable("WoordCombinaties");
                 });
 #pragma warning restore 612, 618
         }
