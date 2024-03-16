@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.SqLite.Migrations
 {
     [DbContext(typeof(TaalOefenenDbContextSqLite))]
-    [Migration("20231230174625_initial")]
-    partial class initial
+    [Migration("20231231104140_Initial")]
+    partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -20,23 +20,16 @@ namespace Infrastructure.SqLite.Migrations
 
             modelBuilder.Entity("Infrastructure.NET.Entities.WoordCombinatie", b =>
                 {
-                    b.Property<uint>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Nederlands")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Frans")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Nederlands")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.HasKey("Nederlands");
 
-                    b.HasKey("Id");
-
-                    b.HasIndex("Nederlands");
-
-                    b.ToTable("WoordCombinatie");
+                    b.ToTable("WoordCombinaties");
                 });
 #pragma warning restore 612, 618
         }
